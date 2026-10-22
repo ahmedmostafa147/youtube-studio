@@ -20,7 +20,8 @@ def title_score(title, keyword):
     return round(sum(c["earned"] for c in checks) / possible * 100) if possible else 0
 
 
-def score(title, description, tags, keyword):
+def score(title, description, tags, keyword, short=False):
+    """short=True skips chapters and asks for a shorter description: Shorts don't use either much."""
     title, description, keyword = title.strip(), description.strip(), keyword.strip()
     tags = [t.strip() for t in tags if t.strip()]
     checks = []
@@ -72,16 +73,18 @@ def score(title, description, tags, keyword):
     n = len(description)
     if n > 5000:
         check("الوصف", f"طول الوصف ({n} حرف)", "fail", 10, "يوتيوب مش بيقبل أكتر من 5000 حرف.")
-    elif n >= 250:
+    elif n >= (80 if short else 250):
         check("الوصف", f"طول الوصف ({n} حرف)", "pass", 10)
-    elif n >= 100:
+    elif n >= (30 if short else 100):
         check("الوصف", f"طول الوصف ({n} حرف)", "warn", 10, "اكتب وصف أطول (250 حرف على الأقل) يشرح الفيديو بكلماتك.")
     else:
         check("الوصف", f"طول الوصف ({n} حرف)", "fail", 10, "الوصف قصير جدًا. يوتيوب بيفهم الفيديو من الوصف.")
 
     stamps = TIMESTAMP.findall(description)
     starts_at_zero = bool(re.search(r"^\s*\(?0?0:00", description, re.M))
-    if len(stamps) >= 3 and starts_at_zero:
+    if short:
+        pass
+    elif len(stamps) >= 3 and starts_at_zero:
         check("الوصف", f"الفصول (Chapters): {len(stamps)}", "pass", 10)
     elif stamps:
         check("الوصف", "الفصول (Chapters)", "warn", 10, "عشان يوتيوب يعمل Chapters: أول توقيت لازم يبقى 0:00، و3 فصول على الأقل.")

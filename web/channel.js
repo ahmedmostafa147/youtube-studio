@@ -162,7 +162,7 @@ async function loadHome() {
     </div>`;
     $('#home-usual').textContent = `المعتاد لقناتك: ${fmt(h.usual.long)} مشاهدة للفيديو الطويل، ${fmt(h.usual.short)} للشورت`;
     $('#home-videos').innerHTML = h.recent.length ? `<div class="vcards">${h.recent.map((v) => `
-      <a class="vcard" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">
+      <a class="vcard" href="#video/${esc(v.id)}" title="افتح تقرير الفيديو">
         <img src="${esc(v.thumbnail)}" alt="" loading="lazy">
         <div class="t">${esc(v.title)}</div>
         <div class="m"><span class="num">${fmt(v.views)}</span> مشاهدة · ${ago(v.age_days)}${v.is_short ? ' · شورت' : ''}${v.vph != null ? ` · <span class="num">${fmt(v.vph)}</span>/ساعة` : ''}</div>

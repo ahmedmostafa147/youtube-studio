@@ -5,3 +5,4 @@ python-dotenv==1.2.4
 tzdata==2026.5
 mcp==2.3.0
 anthropic==1.15.0
+pillow==13.0.0

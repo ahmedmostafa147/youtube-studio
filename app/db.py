@@ -62,6 +62,7 @@ CREATE TABLE IF NOT EXISTS ab_tests (
     rounds INTEGER DEFAULT 2
 );
 CREATE TABLE IF NOT EXISTS ab_periods (test_id INTEGER, variant INTEGER, start REAL, end REAL);
+CREATE TABLE IF NOT EXISTS ai_reviews (video_id TEXT, created REAL, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS canned_replies (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, text TEXT, updated REAL);
 """
 
