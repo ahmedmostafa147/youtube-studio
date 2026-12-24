@@ -1,3 +1,5 @@
+![YouTube Studio](docs/banner.jpg)
+
 # YouTube Studio
 
 أداة يوتيوب مجانية ومفتوحة المصدر، بديلة لـ vidIQ و TubeBuddy. بتشتغل على جهازك، من غير اشتراك ومن غير سيرفر.
