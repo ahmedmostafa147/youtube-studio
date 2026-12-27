@@ -282,6 +282,10 @@ check("MCP read tools", m.editing_status()["can_edit"] and m.tracked_keywords()[
 r = m.reply_to_comment("cm1", "شكرا", confirm=True)
 check("MCP reply with confirm posts", r["posted"] and writes() == n0 + 2)
 
+# ---------- ad-safety word list ----------
+r = call("post", "/api/ad-safety", json={"title": "شرح الاختراق", "description": "بسم الله، شرح الجنسية والبرهان"})
+check("ad-safety flags a risky title word and nothing else", r["risk"] == "high" and [h["word"] for h in r["hits"]] == ["اختراق"], r)
+
 # ---------- turning editing off stops every write ----------
 call("post", "/api/settings", json={"allow_editing": False})
 r = c.post("/api/edit/video", json={"url": MY[0], "title": "x"})

@@ -1,0 +1,17 @@
+{
+  "about": "Single words that often lead to limited ads, grouped by the topics in YouTube's advertiser-friendly guidelines. Not an official list. One word per entry: the check matches whole words.",
+  "categories": {
+    "ألفاظ خارجة": ["fuck", "fucking", "shit", "bitch", "asshole", "bastard", "شتيمة", "شتايم", "قذر", "قذرة"],
+    "عنف": ["kill", "killed", "killing", "killer", "murder", "blood", "bloody", "torture", "stabbing", "قتل", "قاتل", "مقتل", "ذبح", "جريمة", "جرائم", "تعذيب", "دماء", "دموي", "دموية", "طعن", "اغتيال", "خطف"],
+    "محتوى للكبار": ["sex", "sexy", "sexual", "porn", "nude", "naked", "nsfw", "جنس", "جنسي", "سكس", "إباحي", "إباحية", "عاري", "عارية"],
+    "محتوى صادم": ["gore", "corpse", "disgusting", "shocking", "جثة", "جثث", "أشلاء", "مقزز", "مقززة", "صادم", "صادمة"],
+    "إيذاء النفس": ["suicide", "suicidal", "انتحار", "انتحر", "ينتحر"],
+    "كراهية وإهانة": ["racist", "racism", "nazi", "hate", "عنصري", "عنصرية", "نازي", "نازية", "كراهية"],
+    "مخدرات وكحول وتدخين": ["drug", "drugs", "cocaine", "heroin", "weed", "marijuana", "cannabis", "alcohol", "vodka", "vape", "cigarette", "cigarettes", "مخدرات", "حشيش", "كوكايين", "هيروين", "ترامادول", "خمر", "خمور", "كحول", "سجاير", "سجائر", "فيب"],
+    "أسلحة": ["gun", "guns", "weapon", "weapons", "rifle", "pistol", "bomb", "explosive", "explosives", "سلاح", "أسلحة", "مسدس", "رشاش", "قنبلة", "قنابل", "متفجرات"],
+    "حروب وأحداث حساسة": ["war", "terrorism", "terrorist", "massacre", "genocide", "حرب", "حروب", "إرهاب", "إرهابي", "مجزرة", "مذبحة", "إبادة"],
+    "مواضيع مثيرة للجدل": ["rape", "abuse", "harassment", "abortion", "اغتصاب", "تحرش", "متحرش", "إجهاض"],
+    "اختراق وغش": ["hack", "hacks", "hacking", "hacked", "hacker", "cracked", "crack", "keygen", "piracy", "pirated", "phishing", "scam", "اختراق", "هكر", "هاكر", "تهكير", "مهكر", "مهكرة", "كراك", "مقرصن", "قرصنة", "احتيال", "نصاب", "نصابين"],
+    "قمار ومراهنات": ["casino", "gambling", "betting", "poker", "قمار", "كازينو", "مراهنة", "مراهنات"]
+  }
+}
