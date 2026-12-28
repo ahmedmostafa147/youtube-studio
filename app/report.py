@@ -33,10 +33,11 @@ def _ratio_part(label, value, usual, unit, good_tip, low_tip):
         return {"score": None, "checks": [], "note": "مفيش فيديوهات كفاية على القناة للمقارنة."}
     ratio = value / usual
     score = round(util.clamp(20 + 40 * (ratio - 0.5) / 0.5 if ratio < 1 else 60 + 40 * min(ratio - 1, 1)))
-    status = "pass" if ratio >= 1.2 else "warn" if ratio >= 0.8 else "fail"
+    # Within 10% of the usual is normal: nothing to fix, so no advice either.
+    status = "pass" if ratio >= 0.9 else "warn" if ratio >= 0.7 else "fail"
     check = {"group": label, "label": f"{unit}: {value:,.4g} قصاد المعتاد {usual:,.4g} (×{ratio:.1f})",
              "status": status, "points": 10, "earned": 10 if status == "pass" else 5 if status == "warn" else 0,
-             "tip": good_tip if status == "pass" else low_tip}
+             "tip": good_tip if ratio >= 1.2 else "" if status == "pass" else low_tip}
     return {"score": score, "checks": [check], "ratio": round(ratio, 2)}
 
 

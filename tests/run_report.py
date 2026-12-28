@@ -62,6 +62,9 @@ scored = [p for p in r["parts"].values() if p["score"] is not None]
 check("overall is the weighted average of the scored parts",
       r["overall"] == round(sum(p["score"] * p["weight"] for p in scored) / sum(p["weight"] for p in scored)), r["overall"])
 check("fixes are ranked by impact", [f["impact"] for f in r["fixes"]] == sorted((f["impact"] for f in r["fixes"]), reverse=True))
+usual = report._ratio_part("x", 3.66, 3.66, "x", "good", "low")["checks"][0]
+low = report._ratio_part("x", 1, 3.66, "x", "good", "low")["checks"][0]
+check("a normal number gets no advice, a low one does", (usual["status"], usual["tip"], low["status"], low["tip"]) == ("pass", "", "fail", "low"), (usual, low))
 check("a typed keyword wins over the first tag", get(long_, "claude code").json()["keyword_source"] == "manual")
 check("a full link works too", get(f"https://youtu.be/{long_}").json()["video"]["id"] == long_)
 labels = [x["label"] for x in get(short).json()["parts"]["description"]["checks"]]

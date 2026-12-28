@@ -48,7 +48,7 @@ function renderReview(r) {
       <p>التقييمات اللي فوق محسوبة من غير AI. عشان رأي في تصميم الثمبنيل وعناوين ووصف مقترحين:</p>
       <ol class="notes-num">
         <li>انسخ الرسالة دي.</li>
-        <li>افتح محادثة YOUTUBE في Claude Code والصقها. (ببلاش)</li>
+        <li>الصقها في Claude Code بعد ما تضيف له أدوات youtube-studio (الطريقة في README).</li>
         <li>لما يقول «اتحفظ»، ارجع هنا واضغط «حدّث».</li>
       </ol>
       <div class="row-inline wrap">
