@@ -13,12 +13,12 @@ from datetime import datetime
 from pathlib import Path
 
 import httpx
-from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver import Image, MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 from app import alerts as alerts_mod
 from app import (abtest, analytics, bulk, competitors, config, db, editor, insights, jobs, keywords, mychannel, oauth,
-                 planner, playlists, ranks, replies, schedule, seo, suggest, trends, util, youtube)
+                 planner, playlists, ranks, replies, report, schedule, seo, suggest, thumbcheck, trends, util, youtube)
 
 server = MCPServer(
     name="youtube-studio",
@@ -696,6 +696,54 @@ def reply_to_comment(comment_id: str, text: str, confirm: bool = False) -> dict:
     if not confirm:
         return _dry({"comment_id": comment_id, "reply": text}, 1)
     return replies.post(comment_id, text, source="mcp")
+
+
+# ---------- video report (vidIQ-style scorecard) ----------
+
+@tool
+def video_report(url: str, keyword: str = "") -> dict:
+    """Full scorecard for one video: overall 0-100 and a score per part (title, description, tags, thumbnail
+    technical checks, views vs the channel's usual, engagement vs usual), plus fixes ranked by impact and any
+    review saved earlier. keyword defaults to the video's first tag. About 4 quota units.
+    For a complete review: also call video_thumbnail to look at the image, then save_video_review."""
+    r = report.build(url, keyword)
+    r["video"]["description"] = r["video"]["description"][:3000]
+    return r
+
+
+@tool
+def video_thumbnail(url: str) -> Image:
+    """The video's thumbnail image, so you can judge the design yourself (focal point, readable text at small size,
+    whether it adds to the title). 1 quota unit."""
+    vid = util.video_id(url)
+    if not vid:
+        raise youtube.YouTubeError("Not a YouTube video URL.")
+    items = youtube.videos([vid], ttl=3600)
+    if not items:
+        raise youtube.YouTubeError("Video not found or private.")
+    image_url, _ = thumbcheck.best_url(items[0]["snippet"])
+    return Image(data=thumbcheck.fetch(vid, image_url), format="jpeg")
+
+
+@tool
+def save_video_review(video_id: str, summary: str, thumbnail_score: int, thumbnail_notes: list[str],
+                      title_ideas: list[str], description: str = "", tags: list[str] | None = None,
+                      fixes: list[str] | None = None) -> str:
+    """Save your review of a video so it appears in the dashboard's video report. Write everything in the channel's
+    voice (Egyptian Arabic, tool names in English). thumbnail_score is 0-100; thumbnail_notes are concrete changes;
+    title_ideas are full titles ready to use; description is a full ready-to-paste description; fixes are the most
+    important changes in priority order."""
+    vid = util.video_id(video_id) or video_id
+    report.save_review(vid, {
+        "summary": summary,
+        "thumbnail_score": max(0, min(100, int(thumbnail_score))),
+        "thumbnail_notes": thumbnail_notes,
+        "title_ideas": [{"title": t, "length": len(t), "seo_score": seo.title_score(t, "")} for t in title_ideas],
+        "description": description,
+        "tags": planner.sort_tags(tags or []),
+        "fixes": fixes or [],
+    })
+    return "saved: it now shows in the video report in the dashboard (تحسين الفيديو)."
 
 
 if __name__ == "__main__":

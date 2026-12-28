@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from . import (abtest, ai, alerts, analytics, bulk, competitors, config, db, editor, insights, jobs, keywords, mychannel,
-               oauth, planner, playlists, ranks, replies, schedule, seo, suggest, trends, util, youtube)
+               oauth, planner, playlists, ranks, replies, report, schedule, seo, suggest, trends, util, youtube)
 from .ai import AIError
 from .oauth import AuthError
 from .youtube import YouTubeError
@@ -201,6 +201,13 @@ def api_video(url: str, keyword: str = ""):
     v["engagement"] = round(reactions / v["views"] * 100, 2) if v["views"] else 0
     v["seo"] = seo.score(v["title"], v["description"], v["tags"], keyword)
     return v
+
+
+@app.get("/api/report")
+def api_report(url: str, keyword: str = ""):
+    r = report.build(url, keyword)
+    r["claude_prompt"] = report.claude_prompt(r["video"]["id"])
+    return r
 
 
 class SeoInput(BaseModel):

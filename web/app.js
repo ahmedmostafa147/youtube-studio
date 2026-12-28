@@ -177,7 +177,7 @@ const SECTIONS = {
 };
 const TAB_LABELS = {
   keywords: 'بحث الكلمات', ranks: 'ترتيبك في البحث',
-  video: 'تحليل فيديو منشور', seo: 'SEO قبل النشر', write: 'الكتابة بالـ AI', thumb: 'الثمبنيل', edit: 'تعديل جماعي',
+  video: 'تقرير الفيديو', seo: 'SEO قبل النشر', write: 'الكتابة بالـ AI', thumb: 'الثمبنيل', edit: 'تعديل جماعي',
 };
 // Pages in other files (ideas.js, write.js, thumb.js, channel.js, edit.js, ranks.js) register their own entries.
 const onEnter = {
@@ -187,7 +187,9 @@ const onEnter = {
 };
 
 function route() {
-  const name = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'me';
+  // A page can carry one value after a slash: #video/<videoId> opens that video's report.
+  const [page, param] = location.hash.slice(1).split('/');
+  const name = VIEWS.includes(page) ? page : 'me';
   const section = Object.keys(SECTIONS).find((s) => SECTIONS[s].includes(name));
   VIEWS.forEach((v) => { $(`#view-${v}`).hidden = v !== name; });
   $$('nav a').forEach((a) => a.classList.toggle('active', a.dataset.view === section));
@@ -204,7 +206,7 @@ function route() {
     $$('.tab', tabs).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.page === name)));
   }
   $('#setup-banner').hidden = status.has_key !== false || name === 'settings' || name === 'me';
-  onEnter[name]?.();
+  onEnter[name]?.(param);
 }
 
 // ---------- keywords ----------
@@ -349,75 +351,7 @@ document.addEventListener('click', (e) => {
   if (btn) copy(btn.dataset.copy);
 });
 
-// ---------- single video ----------
-$('#video-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const url = $('#video-url').value.trim();
-  if (!url) return;
-  const box = $('#video-result');
-  box.innerHTML = loading();
-  try {
-    const v = await api(`/api/video?url=${encodeURIComponent(url)}&keyword=${encodeURIComponent($('#video-keyword').value)}`);
-    box.innerHTML = renderVideo(v);
-    box._video = v;
-  } catch (err) { box.innerHTML = errorBox(err.message); }
-});
-
-function renderVideo(v) {
-  const ch = v.channel;
-  const tagsText = v.tags.join(', ');
-  return `
-    <div class="panel video-card">
-      <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><img src="${esc(v.thumbnail)}" alt=""></a>
-      <div class="view">
-        <h2>${esc(v.title)}</h2>
-        <div class="muted small">${esc(ch.title)} · ${num(ch.subs)} مشترك · ${ago(v.age_days)} · ${clock(v.duration)}${v.is_short ? ' · شورت' : ''}</div>
-        <div class="grid kpis">
-          ${statCard('المشاهدات', num(v.views))}
-          ${statCard('مشاهدة/يوم', num(v.vpd))}
-          ${statCard('مقارنة بالمعتاد للقناة', ratioBadge(v.outlier), `المعتاد ${fmt(ch.median_views)} مشاهدة`)}
-          ${statCard('التفاعل', `<span class="num">${v.engagement}%</span>`, `${fmt(v.likes)} لايك · ${fmt(v.comments)} كومنت`)}
-        </div>
-        <div class="row-inline wrap">
-          <button class="btn small" id="video-to-seo">افتحه في SEO</button>
-          <button class="btn small" id="video-comments">حلل الكومنتات</button>
-          <button class="btn small" id="video-retention" title="لفيديوهات قناتك بس، ومحتاج تربط القناة">الناس بتمشي فين؟</button>
-        </div>
-      </div>
-    </div>
-    <div id="video-extra"></div>
-    <div class="grid two">
-      <div class="panel">
-        <div class="panel-head"><h2>التاجز (${v.tags.length})</h2>${v.tags.length ? `<button class="btn small" data-copy="${esc(tagsText)}">انسخ الكل</button>` : ''}</div>
-        ${v.tags.length ? `<div class="chips">${v.tags.map((t) => `<button class="chip" data-copy="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : '<p class="muted small">الفيديو ده مفيهوش تاجز.</p>'}
-        <details><summary class="muted small">الوصف</summary><p style="white-space:pre-wrap">${esc(v.description)}</p></details>
-      </div>
-      <div class="panel">${renderSeo(v.seo)}</div>
-    </div>`;
-}
-
-$('#video-result').addEventListener('click', async (e) => {
-  const v = $('#video-result')._video;
-  if (e.target.id === 'video-to-seo') {
-    fillSeoForm(v, $('#video-keyword').value);
-    location.hash = '#seo';
-  } else if (e.target.id === 'video-comments') {
-    const box = $('#video-extra');
-    box.innerHTML = loading('بيقرا الكومنتات');
-    try {
-      box.innerHTML = renderComments(await api(`/api/comments?url=${v.id}&ai=${status.has_ai ? 1 : 0}`));
-    } catch (err) { box.innerHTML = errorBox(err.message); }
-  } else if (e.target.id === 'video-retention') {
-    const box = $('#video-extra');
-    box.innerHTML = loading();
-    try {
-      box.innerHTML = renderRetention(await api(`/api/retention?url=${v.id}`));
-    } catch (err) {
-      box.innerHTML = errorBox(err.message) + (err.auth ? '<p><a class="btn primary" href="/auth/login">اربط قناتك</a></p>' : '');
-    }
-  }
-});
-
+// ---------- video report helpers (the report itself is in report.js) ----------
 function commentList(rows) {
   if (!rows.length) return '<p class="muted small">مفيش.</p>';
   return `<div class="notes">${rows.map((c) => `<div class="idea"><span>${esc(c.text.slice(0, 280))}</span><span class="muted small">${esc(c.author)} · ${fmt(c.likes)} لايك</span></div>`).join('')}</div>`;
