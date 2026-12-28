@@ -82,6 +82,7 @@ vidIQ's search volume comes from its own user data, which no public API provides
 
 ```bash
 .venv/Scripts/python.exe tests/run_phase2.py
+.venv/Scripts/python.exe tests/run_report.py
 ```
 
 **Stack:** Python, FastAPI, SQLite, plain HTML/CSS/JS. No build step.
@@ -165,6 +166,7 @@ claude mcp add youtube-studio -- "<مكان المشروع>/.venv/Scripts/python
 
 ```bash
 .venv/Scripts/python.exe tests/run_phase2.py
+.venv/Scripts/python.exe tests/run_report.py
 ```
 
 ### إزاي الأرقام بتتحسب

@@ -6,6 +6,7 @@ in the MCP server), which sees the same image.
 
 import io
 import math
+import time
 
 import httpx
 from PIL import Image, ImageFilter, ImageStat
@@ -13,6 +14,7 @@ from PIL import Image, ImageFilter, ImageStat
 from . import config
 
 CACHE_DIR = config.DATA_DIR / "thumbs"
+MAX_AGE = 3600  # a replaced thumbnail keeps the same address, so look again after an hour
 _client = httpx.Client(timeout=20, follow_redirects=True)
 
 
@@ -28,10 +30,15 @@ def fetch(video_id, url):
     """Thumbnail bytes, cached on disk so the report and Claude Code see the same file."""
     CACHE_DIR.mkdir(exist_ok=True)
     path = CACHE_DIR / f"{video_id}.jpg"
-    if path.exists():
+    if path.exists() and time.time() - path.stat().st_mtime < MAX_AGE:
         return path.read_bytes()
-    response = _client.get(url)
-    response.raise_for_status()
+    try:
+        response = _client.get(url)
+        response.raise_for_status()
+    except httpx.HTTPError:
+        if path.exists():  # offline: the last copy is better than nothing
+            return path.read_bytes()
+        raise
     path.write_bytes(response.content)
     return response.content
 
