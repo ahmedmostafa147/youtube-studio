@@ -4,7 +4,7 @@
 
 A free, open-source alternative to vidIQ and TubeBuddy that runs on your own computer. No subscription, no server. The interface is in Arabic.
 
-[Download v1.0.0](https://github.com/ahmedmostafa147/youtube-studio/releases/tag/v1.0.0) · [Run it](#run-it) · [Use it from Claude Code](#use-it-from-claude-code-mcp) · [الشرح بالعربي](#العربية)
+[Download v1.1.0](https://github.com/ahmedmostafa147/youtube-studio/releases/tag/v1.1.0) · [Run it](#run-it) · [Use it from Claude Code](#use-it-from-claude-code-mcp) · [الشرح بالعربي](#العربية)
 
 ## Features
 
@@ -15,7 +15,7 @@ A free, open-source alternative to vidIQ and TubeBuddy that runs on your own com
 | AI writing | Titles ranked by an SEO check, description and tags, script outline, and chapters from an `.srt` transcript | None (uses the Claude API) |
 | Thumbnails | Preview at real sizes and next to competitors' videos, contrast check, AI review | None |
 | SEO | Scores your title, description and tags as you type, and flags words that can limit ads | None |
-| Video analyzer | Any video's tags, its performance against its channel's usual, an SEO checklist, comment insights, and retention for your own videos | About 4, comments about 3 |
+| Video report | A score out of 100 for any video, with a score for its title, description, tags, thumbnail, views and engagement, and fixes ranked by impact. Also comment insights, and retention for your own videos | About 4, comments about 3 |
 | Competitors | Compares your channel with others, finds their outlier videos, and shows which weekday and hour perform best | About 3 per channel |
 | My channel | Recent videos with views per hour, channel audit, milestones, earnings estimate, full metadata backup. Once linked: the search terms that brought viewers, traffic sources and audience | Low, Analytics has its own quota |
 | Edit channel | Bulk edits, title and description templates, translations, scheduled changes, A/B rotation, playlists, comment replies, and a log with one-click undo | 50 per change |
@@ -48,7 +48,7 @@ The default region is Egypt and the default language is Arabic. You can change b
 
 ## Use it from Claude Code (MCP)
 
-The same features are available as MCP tools, such as `analyze_keyword`, `analyze_video`, `seo_check`, `competitor_outliers` and `my_search_terms`. After running `run.bat` once:
+The same features are available as MCP tools, such as `analyze_keyword`, `video_report`, `seo_check`, `competitor_outliers` and `my_search_terms`. After running `run.bat` once:
 
 ```bash
 claude mcp add youtube-studio -- "<repo>/.venv/Scripts/python.exe" "<repo>/mcp_server.py"
@@ -106,7 +106,7 @@ vidIQ's search volume comes from its own user data, which no public API provides
 | الكتابة بالـ AI | عناوين، ووصف وتاجز، وسكريبت، و Chapters من الترانسكريبت، بصوت قناتك | مجاني من الـ quota (بيتحاسب على Claude API) |
 | الثمبنيل | معاينة الثمبنيل بأحجامه الحقيقية وجنب فيديوهات المنافسين، وفحص التباين، وتقييم بالـ AI | مجاني |
 | SEO | فحص العنوان والوصف والتاجز وإنت بتكتب، وترتيب التاجز وقوايم محفوظة، وفحص الكلمات اللي بتقلل الإعلانات | مجاني |
-| تحليل فيديو | تاجز أي فيديو، وأداءه مقارنة بقناته، وتقييم SEO، وتحليل الكومنتات، والاحتفاظ (لفيديوهاتك) | حوالي 4، والكومنتات حوالي 3 |
+| تقرير الفيديو | تقييم من 100 لأي فيديو، وتقييم لوحده للعنوان والوصف والتاجز والثمبنيل والمشاهدات والتفاعل مقارنة بالمعتاد لقناته، وأهم التصليحات بالترتيب. ومعاه تحليل الكومنتات، والاحتفاظ (لفيديوهاتك) | حوالي 4، والكومنتات حوالي 3 |
 | المنافسين | مقارنة قناتك بالمنافسين، والفيديوهات اللي فرقعت مع المشاهدات في الساعة، وأحسن وقت للنشر | حوالي 3 لكل قناة |
 | قناتي | آخر فيديوهاتك ومشاهداتها في الساعة، وفحص صحة القناة، والأهداف، والأرباح التقديرية، ونسخة احتياطية. وبعد الربط: الكلمات اللي الناس بحثت بيها ووصلتلك، ومصادر المشاهدات، والجمهور | قليلة، و Analytics ليها quota منفصلة |
 | تعديل القناة | تعديل جماعي (دوّر واستبدل، أو ضيف سطر في أول/آخر الوصف أو العنوان)، وقوالب للعنوان والوصف والتاجز، وترجمة العنوان والوصف للغات تانية، وتغييرات في ميعاد (عنوان، وصف، ثمبنيل، إخفاء الفيديو)، واختبار A/B بالتبديل، وإضافة وترتيب قوايم التشغيل، والرد على الكومنتات بردود جاهزة أو مسودات بالـ AI، وسجل لكل تعديل مع زرار «رجّع» | المعاينة ببلاش تقريبًا، وكل تعديل 50 |
